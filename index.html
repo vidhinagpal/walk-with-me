@@ -1,0 +1,458 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Walk with me</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<script>document.documentElement.dataset.theme='dark'</script>
+<style>
+:root{--bg:#f4f1ea;--ink:#26231d;--sub:#6d675a;--safe:#2f8f6b;--alert:#d6453a;--buddy:#b7791f;--card:#fffdf8;--line:#ddd6c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--ink:#ece8df;--sub:#9d978a;--safe:#7fc8a0;--alert:#ee6a5b;--buddy:#d9a441;--card:#1f1e1b;--line:#34322d}}
+:root[data-theme="dark"]{--bg:#161513;--ink:#ece8df;--sub:#9d978a;--safe:#7fc8a0;--alert:#ee6a5b;--buddy:#d9a441;--card:#1f1e1b;--line:#34322d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+.top{display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand b{font-size:20px}.brand span{color:var(--sub);font-size:13px;margin-left:10px}.chips{flex:1;display:flex;gap:8px;justify-content:center}.clk{font-weight:700;font-variant-numeric:tabular-nums;color:var(--sub)}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:360px 1fr 400px}
+.col{overflow:auto;padding:12px}.col .panel:first-child{margin-top:0}
+.pill.red{background:var(--alert);color:#fff;border-color:var(--alert)}.pill.green{background:var(--safe);color:#10231a;border-color:var(--safe)}
+.bar{height:10px;border-radius:9px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--safe)}
+.legend{position:absolute;left:10px;bottom:10px;display:flex;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12px;color:var(--sub)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.pol{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);animation:fl .5s infinite alternate}
+@keyframes fl{from{box-shadow:inset 0 0 0 16px #e5484d}to{box-shadow:inset 0 0 0 16px #2563eb}}
+.polbox{background:var(--card);padding:28px 36px;border-radius:16px;text-align:center;max-width:440px}.polbox h3{font-size:26px;margin:6px 0}
+@media(max-width:1000px){body{height:auto;overflow:auto}.grid{display:block}#mapw{height:60vh}.top{flex-wrap:wrap}}
+h1{font-size:25px;margin:4px 0 2px}
+.tag{color:var(--sub);font-size:14px;margin:0 0 10px}
+#mapw{position:relative;min-height:0;border-left:1px solid var(--line);border-right:1px solid var(--line);overflow:hidden}
+#map{position:absolute;inset:0}
+.zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zb button{min-width:0;width:38px;height:38px;padding:0;font-size:20px;flex:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.panel h2{font-size:16px;margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{flex:1;min-width:120px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button.p{background:var(--safe);border-color:var(--safe);color:#10231a}
+button.d{background:var(--alert);border-color:var(--alert);color:#fff}
+button:disabled{opacity:.5}
+.hide{display:none!important}
+.sub{font-size:14px;color:var(--sub)}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600}
+.banner{padding:10px 12px;border-radius:10px;font-weight:600;margin-bottom:8px;background:var(--bg);border:1px solid var(--line)}
+.banner.red{background:var(--alert);color:#fff;border-color:var(--alert)}
+.banner.green{background:var(--safe);color:#10231a;border-color:var(--safe)}
+.ask{border:2px solid var(--alert);border-radius:12px;padding:12px;margin-top:10px}
+ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+li{padding:7px 0;border-top:1px solid var(--line)}li:first-child{border-top:0}
+li.a{color:var(--alert);font-weight:600}
+.stats{display:flex;gap:8px}.stats div{flex:1;background:var(--bg);border-radius:10px;padding:8px;font-size:13px;color:var(--sub)}.stats b{display:block;font-size:20px;color:var(--ink)}
+.call{position:fixed;inset:0;background:#10131f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2000;text-align:center;padding:24px}
+.call h3{font-size:30px;margin:0}
+.tabs{display:flex;gap:6px;margin:0 0 10px}.tabs button{padding:9px 4px;min-width:0}.tabs button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+input[type=text],select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-top:8px}
+.msg{color:var(--alert);font-size:14px;margin-top:6px;font-weight:600}
+#toast{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:496px;margin:0 auto;background:var(--ink);color:var(--card);padding:12px 14px;border-radius:12px;font-weight:600;z-index:3000}
+li .row{margin-top:6px}li .row button{min-width:90px;padding:8px}
+.brand b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.01em}
+.brand span{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+.panel{border-radius:6px;padding:14px 16px}
+.panel h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:600;margin-bottom:8px}
+button{border-radius:5px;font-weight:500}
+.pill{border-radius:4px;padding:3px 8px;font-size:12px;font-weight:500}
+.stats div{border-radius:5px}.stats b{font-family:Fraunces,Georgia,serif;font-weight:600}
+input[type=text],select{border-radius:5px}
+.top{padding:12px 20px}.col{padding:14px}
+.legend{border-radius:5px;font-size:11.5px}.bar{border-radius:3px;height:6px}
+.polbox{border-radius:8px}.polbox h3{font-family:Fraunces,Georgia,serif}
+.vw{display:flex;gap:4px;flex:none}.vw button{min-width:0;flex:none;padding:6px 10px;font-size:12px}.vw button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+body[data-view=app] .grid{grid-template-columns:400px 1fr}
+body[data-view=app] .grid>aside:last-child{display:none}
+body[data-view=app] .grid>aside:first-child{margin:12px;border:6px solid var(--ink);border-radius:34px;padding:20px 14px;background:var(--bg)}
+body[data-view=desk] .grid{grid-template-columns:1fr 440px}
+body[data-view=desk] .grid>aside:first-child{display:none}
+body[data-view=desk] #mapw{border-left:0}
+#demo{position:absolute;left:10px;right:56px;top:10px;z-index:5;background:var(--ink);color:var(--card);border-radius:8px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+#demo .st{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+#demo .tx{font-size:16px;font-weight:600;margin:4px 0 10px}
+#demo .row{margin-top:0}#demo button{min-width:0;flex:none;padding:8px 12px}
+.idcard{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.phb{width:52px;height:62px;border-radius:6px;background:var(--line);display:grid;place-items:center;color:var(--sub);overflow:hidden}.phb img{width:100%;height:100%;object-fit:cover}
+.vf{margin-top:10px;border-radius:12px;background:#0f0d17;color:#fff;padding:16px;text-align:center}
+.vf .oval{width:110px;height:140px;margin:0 auto 10px;border-radius:50%;border:3px dashed #d9a441;display:grid;place-items:center;font-size:32px;color:#d9a441;overflow:hidden}
+.vf .oval img{width:100%;height:100%;object-fit:cover}.vf.go .oval{border-style:solid;border-color:#7fc8a0;color:#7fc8a0}
+.vf .pr{font-weight:600}.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}.dots i{width:28px;height:5px;border-radius:9px;background:#3b3a36}.dots i.on{background:#7fc8a0}
+</style>
+
+<header class="top"><div class="brand"><b>Walk-with-me</b><span id="bs">Control dashboard</span></div><div class="chips" id="chips"></div><div class="clk" id="clk"></div><div class="vw" id="vw"><button data-v="app">Walker app</button><button data-v="desk">Control center</button><button data-v="both" class="on">Both</button></div><button id="dstart" class="p" style="flex:none;min-width:0;padding:7px 12px">▶ Guided demo</button><button id="thm" style="flex:none;min-width:0;padding:7px 12px">Light mode</button></header>
+<div class="grid">
+<aside class="col"><div class="tabs" id="tabs"></div><div class="panel" id="panel"></div><div class="panel" id="live"></div><p class="sub" style="font-size:12px">This is a demo. The city is made up, you play both people (flip between the tabs), and the walk runs fast so you don't have to wait.</p></aside>
+<section id="mapw"><div id="map"></div><div class="zb"><button id="zi">+</button><button id="zo">−</button></div><div id="demo" class="hide"><div class="st" id="dst"></div><div class="tx" id="dtx"></div><div class="row"><button class="p" id="dnx">Next ▶</button><button id="dau">Auto-play: off</button><button id="dex">Exit demo</button></div></div><div class="legend"><span><i style="background:#1f9d8a"></i>Walker</span><span><i style="background:#e5484d"></i>Destination / alert</span><span><i style="background:#e5484d"></i>Hospital</span><span><i style="background:#2563eb"></i>Police</span><span><i style="background:#16a34a"></i>Safe house</span><span><i style="background:#a855f7"></i>Unsafe for women</span><span><i style="background:#f59e0b"></i>Accidents</span><span><i style="background:#e5484d"></i>Robbery</span><span><i style="background:#f59e0b"></i>Users (approx. area)</span></div></section>
+<aside class="col"><div class="panel" id="desk"></div><div class="panel" id="priv"></div></aside>
+</div>
+<div class="call hide" id="call"><div style="opacity:.7">incoming call</div><h3>Mom</h3><div style="opacity:.7">mobile</div>
+<div class="row"><button class="p" id="callok">Answer</button><button class="d" id="calldec">Decline</button></div></div>
+<div id="toast" class="hide"></div>
+<div class="pol hide" id="pol"><div class="polbox"><div class="sub" style="text-transform:uppercase;letter-spacing:.1em;font-size:11px">Prototype simulation of emergency-service integration</div><h3 id="polt"></h3><div id="pols" class="sub"></div><div class="sub" style="font-size:12px;margin-top:10px">A production version would require formal integration with emergency services and verified escalation protocols.</div><div class="row"><button id="polx">Dismiss</button></div></div></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+/* ---------- generated city ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var R=rng(11),NX=26,NY=20,G=90,N=[],E=[],adj=[],blocks=[],parks=[];
+function ry(x){return 8.5*G+110*Math.sin(x/420)}
+var HN=['MG Road','Ring Road','Station Road','Nehru Marg'],VN=['Gandhi Path','Lake Road','Bazaar Street','Park Avenue','Airport Road','Canal Road'],PN=['Central Park','Lodhi Garden','Nehru Park','City Green','Rose Garden','Lake Park','Shanti Van'];
+for(var j=0;j<NY;j++)for(var i=0;i<NX;i++){N.push({x:i*G+(R()-.5)*14,y:j*G+(R()-.5)*14,i:i,j:j});adj.push([])}
+function ad(a,b,art,br){var e={a:a,b:b,art:art,br:br};E.push(e);var w=Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y);adj[a].push({v:b,w:w});adj[b].push({v:a,w:w})}
+for(var j=0;j<NY;j++)for(var i=0;i<NX;i++){
+ var a=j*NX+i,n=N[a];
+ if(i<NX-1){var b=a+1,m=N[b],art=j%5==0,my=(n.y+m.y)/2,mx=(n.x+m.x)/2;
+  if(Math.abs(my-ry(mx))>40&&(art||R()>.1))ad(a,b,art,0)}
+ if(j<NY-1){var c=a+NX,o=N[c],br=i%6==3,cross=(n.y-ry(n.x))*(o.y-ry(o.x))<0,art=i%5==0||br;
+  if((cross?br:(art||R()>.1)))ad(a,c,art,cross)}
+}
+for(var j=0;j<NY-1;j++)for(var i=0;i<NX-1;i++){
+ var p=N[j*NX+i],q=N[j*NX+i+1],r=N[(j+1)*NX+i+1];
+ if(Math.abs((p.y+r.y)/2-ry((p.x+q.x)/2))<48)continue;
+ var x0=p.x+10,y0=p.y+10,w=G-20,h=G-20,park=R()<.12,bl={x:x0,y:y0,w:w,h:h,park:park,b:[]};
+ if(park)parks.push({x:x0+w/2,y:y0+h/2,n:PN[parks.length%PN.length]});
+ else for(var k=0;k<4;k++){var bx=x0+(k%2)*w/2+2+R()*5,by=y0+(k>>1)*h/2+2+R()*5;bl.b.push([bx,by,w/2-4-R()*6,h/2-4-R()*6,R()<.5?0:1])}
+ blocks.push(bl)}
+function nearest(p){var b=0,m=1e12;for(var i=0;i<N.length;i++){if(!adj[i].length)continue;var d=(N[i].x-p.x)*(N[i].x-p.x)+(N[i].y-p.y)*(N[i].y-p.y);if(d<m){m=d;b=i}}return b}
+function route(s,t,cf){var d=[],p=[],dn=[],i;for(i=0;i<N.length;i++)d[i]=1e9;d[s]=0;
+ for(;;){var u=-1,m=1e9;for(i=0;i<N.length;i++)if(!dn[i]&&d[i]<m){m=d[i];u=i}
+  if(u<0||u===t)break;dn[u]=1;adj[u].forEach(function(e){var nd=d[u]+e.w*(cf?cf(u,e):1);if(nd<d[e.v]){d[e.v]=nd;p[e.v]=u}})}
+ if(d[t]>=1e9)return null;var r=[],c=t;while(c!==s){r.unshift({x:N[c].x,y:N[c].y});c=p[c]}r.unshift({x:N[s].x,y:N[s].y});return r}
+function mk(pts){var c=[0];for(var i=1;i<pts.length;i++)c.push(c[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));return{pts:pts,cum:c,total:c[c.length-1]}}
+function at(P,d){var pts=P.pts,c=P.cum;if(d<=0)return pts[0];if(d>=P.total)return pts[pts.length-1];
+ for(var i=1;i<c.length;i++)if(c[i]>=d){var f=(d-c[i-1])/(c[i]-c[i-1]||1);return{x:pts[i-1].x+(pts[i].x-pts[i-1].x)*f,y:pts[i-1].y+(pts[i].y-pts[i-1].y)*f}}
+ return pts[pts.length-1]}
+
+var POI=[],R2=rng(5),PT={hospital:['Civil Hospital','Sunrise Hospital','St. Mary\u2019s','Lifeline Clinic','Metro Medical Centre','Sanjeevani Hospital'],police:['Sector 15 Police Post','Model Town Thana','Station Road Thana','Lake Road Chowki','Bus Stand Police Post','Canal Road Chowki','Sector 21 Thana','Market Chowki'],safe:['Mahila Helpdesk','Shanti Kendra','Metro Station Help Desk','Community Hall','Gandhi Bhawan','Sakhi Centre','Lake View Shelter','Nehru Library','Seva Sadan','Rose Care Home','Canal Shelter','Sector 21 Market Desk']};
+Object.keys(PT).forEach(function(t){PT[t].forEach(function(n){var qi;do{qi=Math.floor(R2()*N.length)}while(!adj[qi].length);POI.push({x:N[qi].x,y:N[qi].y,t:t,n:n})})});
+var ZC={w:['#a855f7','\u2640'],a:['#f59e0b','!'],r:['#e5484d','R']},ZN={w:'unsafe for women',a:'accident spot',r:'robbery spot'},ICO={hospital:'Hospital',police:'Police',safe:'Safe house'};
+function seedZones(){var Rz=rng(77),z=[];[['w',7],['a',6],['r',6]].forEach(function(t){for(var k=0;k<t[1];k++){var q=N[Math.floor(Rz()*N.length)];z.push({x:q.x,y:q.y,t:t[0]})}});return z}
+function nearOf(t,p){var b=null,m=1e9;POI.forEach(function(q){if(q.t!==t)return;var d=Math.hypot(q.x-p.x,q.y-p.y);if(d<m){m=d;b=q}});return{q:b,d:Math.round(m)}}
+function helpD(p){return Math.min(nearOf('hospital',p).d,nearOf('police',p).d,nearOf('safe',p).d)}
+function nearTxt(p){return['hospital','police','safe'].map(function(t){return ICO[t].toLowerCase()+' '+nearOf(t,p).d+' m'}).join(' \u00b7 ')}
+/* ---------- canvas map ---------- */
+var cv=document.createElement('canvas');cv.style.cssText='width:100%;height:100%;display:block;touch-action:none';$('#map').appendChild(cv);
+var cx=cv.getContext('2d'),W=0,H=0,S=.45,cX=NX*G*.45,cY=NY*G*.5,dpr=1,marks=[],zones=seedZones(),line=null;
+function rs(){var r=$('#map').getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;draw()}
+function sx(x){return(x-cX)*S+W/2}function sy(y){return(y-cY)*S+H/2}
+function isDark(){var t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)}
+function draw(){
+ var dk=isDark(),C=dk?{land:'#1c1b18',blk:'#23221e',b0:'#2e2c27',b1:'#292722',park:'#26382c',wat:'#1f3a4a',cas:'#12110f',casA:'#12110f',rd:'#4b473e',art:'#7a6a47',tx:'#cfc8b8',ha:'#1c1b18'}:{land:'#f1efe9',blk:'#f1efe9',b0:'#e2dfd6',b1:'#e8e5dd',park:'#c8e6c0',wat:'#aadaff',cas:'#d9d5cb',casA:'#f0c24b',rd:'#fff',art:'#fde7a0',tx:'#3c4043',ha:'#fffffff0'};
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=C.land;cx.fillRect(0,0,W,H);
+ cx.lineCap='round';cx.lineJoin='round';
+ cx.strokeStyle=C.wat;cx.lineWidth=46*S;cx.beginPath();for(var x=-60;x<=NX*G+60;x+=40){var yy=ry(x);x==-60?cx.moveTo(sx(x),sy(yy)):cx.lineTo(sx(x),sy(yy))}cx.stroke();
+ blocks.forEach(function(b){cx.fillStyle=b.park?C.park:C.blk;cx.fillRect(sx(b.x),sy(b.y),b.w*S,b.h*S);
+  if(S>.3)b.b.forEach(function(r){cx.fillStyle=r[4]?C.b1:C.b0;cx.fillRect(sx(r[0]),sy(r[1]),r[2]*S,r[3]*S)})});
+ [0,1].forEach(function(pass){E.forEach(function(e){var a=N[e.a],b=N[e.b],w=(e.art?17:9)*S;
+  cx.strokeStyle=pass?(e.art?C.art:C.rd):(e.art?C.casA:C.cas);cx.lineWidth=Math.max(e.art?2.4:1.4,w)+(pass?0:1.6);
+  cx.beginPath();cx.moveTo(sx(a.x),sy(a.y));cx.lineTo(sx(b.x),sy(b.y));cx.stroke()})});
+ if(S>.5){cx.font='600 11px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=3;cx.strokeStyle=C.ha;cx.fillStyle=C.tx;
+  for(var k=0;k<4;k++)for(var m=0;m<4;m++){var X=(m*6+k*2+1)*G,Y=N[k*5*5*NX/5+0].y;if(Y<0)continue;lbl(HN[k],X,N[(k*5)*NX].y,0)}
+  for(var k=0;k<6;k++)for(var m=0;m<2;m++)lbl(VN[k],N[k*5].x,(m*9+3+k%3)*G,-Math.PI/2);
+  parks.forEach(function(p){lbl(p.n,p.x,p.y,0)})}
+ var pu=U[tab];if(!line&&pu&&pu.st==='idle'&&pu.A&&pu.B){var po=ropts(pu);po.forEach(function(r){if(r.id===pu.rsel)return;cx.setLineDash([9,7]);cx.strokeStyle=dk?'#9aa3bd':'#6d675a';cx.lineWidth=4;pl(r.P);cx.setLineDash([])});po.forEach(function(r){if(r.id!==pu.rsel)return;cx.strokeStyle='#fff';cx.lineWidth=9;pl(r.P);cx.strokeStyle=dk?'#7fc8a0':'#2f8f6b';cx.lineWidth=5;pl(r.P)})}
+ if(line){cx.strokeStyle='#fff';cx.lineWidth=9;pl(line);cx.strokeStyle=dk?'#4fd1b5':'#1f9d8a';cx.lineWidth=5;pl(line)}
+ zones.forEach(function(z){var X=sx(z.x),Y=sy(z.y),c=ZC[z.t||'r'];cx.fillStyle=c[0]+'55';cx.strokeStyle=c[0];cx.lineWidth=1.5;cx.beginPath();cx.arc(X,Y,70*S,0,7);cx.fill();cx.stroke();cx.fillStyle=c[0];cx.beginPath();cx.arc(X,Y,9,0,7);cx.fill();cx.fillStyle='#fff';cx.font='700 12px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(c[1],X,Y+1)});
+ if(showU)crowd.forEach(function(c){if(c.s==='idle')return;var ex=alerts.some(function(a){return a.who===c.n&&a.rev&&a.s!=='Resolved'}),q=ex?c.p:coarse(c.p),X=sx(q.x),Y=sy(q.y);if(X<-40||Y<-40||X>W+40||Y>H+40)return;var col=c.s==='walking'?'#f59e0b':'#22c55e';
+ if(ex){cx.fillStyle=col;cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(X,Y,6,0,7);cx.fill();cx.stroke()}else{cx.globalAlpha=.28;cx.fillStyle=col;cx.beginPath();cx.arc(X,Y,28*S+8,0,7);cx.fill();cx.globalAlpha=1}});
+ if(showSafe)POI.forEach(function(p){var X=sx(p.x),Y=sy(p.y);if(X<-20||Y<-20||X>W+20||Y>H+20)return;cx.fillStyle=p.t==='hospital'?'#e5484d':p.t==='police'?'#2563eb':'#16a34a';cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(X,Y,10,0,7);cx.fill();cx.stroke();cx.fillStyle='#fff';cx.font='700 12px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(p.t==='hospital'?'+':p.t==='police'?'P':'\u2302',X,Y+1);
+  if(S>.8){cx.font='600 10px system-ui';cx.textBaseline='top';cx.lineWidth=3;cx.strokeStyle=C.ha;cx.fillStyle=C.tx;cx.strokeText(p.n,X,Y+13);cx.fillText(p.n,X,Y+13)}});
+ marks.forEach(function(m){var vp=vpos(m),X=sx(vp.x),Y=sy(vp.y);
+  if(vp.cs){cx.globalAlpha=.25;cx.fillStyle=m.c;cx.beginPath();cx.arc(X,Y,120*S,0,7);cx.fill();cx.globalAlpha=1;cx.strokeStyle=m.c;cx.lineWidth=2;cx.setLineDash([5,4]);cx.stroke();cx.setLineDash([]);
+   if(m.l){cx.font='700 12px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=4;cx.strokeStyle=C.ha;cx.strokeText(m.l+' (area)',X,Y);cx.fillStyle=C.tx;cx.fillText(m.l+' (area)',X,Y)}return}
+  cx.fillStyle=m.c;cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.arc(X,Y,9,0,7);cx.fill();cx.stroke();
+  if(m.l){cx.font='700 12px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='bottom';cx.lineWidth=4;cx.strokeStyle=C.ha;cx.strokeText(m.l,X,Y-13);cx.fillStyle=C.tx;cx.fillText(m.l,X,Y-13)}})
+}
+function lbl(t,x,y,rot){var X=sx(x),Y=sy(y);if(X<-40||Y<-40||X>W+40||Y>H+40)return;cx.save();cx.translate(X,Y);cx.rotate(rot);cx.strokeText(t,0,0);cx.fillText(t,0,0);cx.restore()}
+function pl(P){cx.beginPath();P.pts.forEach(function(p,i){i?cx.lineTo(sx(p.x),sy(p.y)):cx.moveTo(sx(p.x),sy(p.y))});cx.stroke()}
+function zoom(f){S=Math.min(2.2,Math.max(.18,S*f));draw()}
+$('#zi').onclick=function(){zoom(1.4)};$('#zo').onclick=function(){zoom(1/1.4)};
+cv.onwheel=function(e){e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)};
+var ps={},mv=0,pd=0;
+function pdist(){var k=Object.keys(ps);return k.length==2?Math.hypot(ps[k[0]][0]-ps[k[1]][0],ps[k[0]][1]-ps[k[1]][1]):0}
+cv.onpointerdown=function(e){cv.setPointerCapture(e.pointerId);ps[e.pointerId]=[e.clientX,e.clientY];mv=0;pd=pdist()};
+cv.onpointermove=function(e){var o=ps[e.pointerId];if(!o)return;var n=Object.keys(ps).length;
+ if(n==1){cX-=(e.clientX-o[0])/S;cY-=(e.clientY-o[1])/S;mv+=Math.abs(e.clientX-o[0])+Math.abs(e.clientY-o[1])}
+ ps[e.pointerId]=[e.clientX,e.clientY];
+ if(n==2){var d=pdist();if(pd)zoom(d/pd);pd=d;mv=99}else draw()};
+cv.onpointerup=function(e){delete ps[e.pointerId];if(mv<6&&!Object.keys(ps).length){var r=cv.getBoundingClientRect();tap({x:(e.clientX-r.left-W/2)/S+cX,y:(e.clientY-r.top-H/2)/S+cY})}};
+cv.onpointercancel=function(e){delete ps[e.pointerId]};
+function fit(P){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;P.pts.forEach(function(p){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
+ cX=(x0+x1)/2;cY=(y0+y1)/2;S=Math.min(2.2,Math.max(.18,Math.min((W-80)/(x1-x0+1),(H-80)/(y1-y0+1))));draw()}
+window.addEventListener('resize',rs);
+
+/* ---------- demo logic ---------- */
+var COLLEGES=['Lakeview University','St. Mira\'s College','Northgate Institute of Technology','Canal Road Arts College'];
+var U=[{n:'Priya',full:'Priya Sharma',g:'F',ph:'9810011111',c:'#1f9d8a',college:COLLEGES[0],sid:'LU21BA0412'},{n:'Rohan',full:'Rohan Mehta',g:'M',ph:'9810022222',c:'#5b6cff',college:COLLEGES[2],sid:'NG22CS0187'}];
+var esc=null,SP=1,showSafe=true,showU=true,crowd=[],tab=0,phase='',main=null,bud=null,total=0,meetD=0,meet=null,SI=0,BI=1,el=0,last=null,paused=false,raf=0,reportMode=false,events=[],alerts=[],reps=0,tm=null,asking=-1,askN=8,endMsg='',endCls='',tt=null,aid=1;
+function fresh(u,full){u.i=U.indexOf(u);if(full){u.v=false;u.step=0;u.otp='';u.tries=0;u.msg='';u.wo=false;u.idt='student';u.doc='Aadhaar';u.file='';u.img=null;u.selfie='';u.live=0}u.st=u.v?'idle':'verify';u.A=u.B=u.mk=u.mB=u.rt=null;u.to=u.from=u.skip=null;u.due=40;u.sos=false;u.note=''}
+U.forEach(function(u){fresh(u,1)});
+function dot(p,c,l){var m={p:p,c:c,l:l};marks.push(m);draw();return m}
+function rm(m){if(m){marks=marks.filter(function(x){return x!==m});draw()}}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(tt);tt=setTimeout(function(){e.classList.add('hide')},8000)}
+function nowT(s){return new Date().toLocaleTimeString([],s?{hour:'2-digit',minute:'2-digit',second:'2-digit'}:{hour:'2-digit',minute:'2-digit'})}
+function ev(m,k){events.unshift({t:nowT(1),m:m,k:k||''});render()}
+function openAl(){return alerts.filter(function(a){return a.s!=='Resolved'}).length}
+function snap(p){var n=N[nearest(p)];return{x:n.x,y:n.y}}
+function unsafeN(P){var c=0;zones.forEach(function(z){if(P.pts.some(function(p){return Math.hypot(p.x-z.x,p.y-z.y)<90}))c++});return c}
+function fmt(d){d=Math.max(d,0);return '0:'+(d<10?'0':'')+d}
+function bt(a,l,c,x){return '<button data-a="'+a+'" class="'+(c||'')+'"'+(x?' disabled':'')+'>'+l+'</button>'}
+function badge(u){return u.v?'<span class="pill">Phone verified \u2713</span> <span class="pill">'+(u.idt==='student'?'Student ID: '+u.college:'Government ID')+' (demo)</span> <span class="pill">Selfie matched (demo)</span> <span class="pill">'+(u.g==='F'?'Woman':'Man')+' (demo)</span>':''}
+function idv(u){var ph=(u.v||u.step>=2)?1:0,idc=(u.v||u.step>=3)?1:0,sf=u.v?1:u.step===4?2:0;
+ function row(o,t,x){return'<li>'+(o===1?'\u2713 ':'\u25cb ')+t+(o===1?'':' <span class="sub">\u2014 '+(o===2?'checking...':'pending')+'</span>')+(o===1&&x?' <span class="sub">'+x+'</span>':'')+'</li>'}
+ return'<div style="margin-top:8px;font-weight:600">Identity verification</div><ul>'+row(ph,'Phone verified')+row(idc,u.idt==='student'?'Student ID verification':'Government ID verification',u.idt==='student'?'('+u.college+')':'')+row(sf,'Selfie match','(96% match)')+row(sf,'Gender eligibility',u.v?'('+(u.g==='F'?'woman':'man')+')':'')+'</ul>'}
+
+function userPanel(u){
+ var s=u.st,h='<h2>'+u.n+'</h2>';
+ if(s==='verify'){h+=idv(u)+'<div class="sub" style="font-size:12px;margin:6px 0 4px">Demo only. No real KYC: your ID and selfie stay in this browser and are not checked or uploaded.</div>';
+  if(u.step==0)h+='<div class="sub">Step 1 of 3: phone number. No real SMS is sent in this demo.</div><input type="text" id="ph" inputmode="numeric" maxlength="10" value="'+u.ph+'" placeholder="10-digit mobile number"><div class="msg">'+u.msg+'</div><div class="row">'+bt('otp','Send OTP','p')+'</div>';
+  if(u.step==1)h+='<div class="sub">Step 1 of 3: enter the 6-digit code sent to +91 '+u.ph+'. Demo only: the code appears at the top of the screen.</div><input type="text" id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"><div class="msg">'+u.msg+'</div><div class="row">'+bt('vfy','Verify code','p')+bt('otp','Resend code')+'</div>';
+  if(u.step==2){var st=u.idt==='student';
+   h+='<div class="sub">Step 2 of 3: add an ID. Women-only matching unlocks only if the ID shows woman.</div><div class="tabs" style="margin-top:8px">'+bt('idt:student','Student ID'+(st?' \u2713':''),st?'on':'')+bt('idt:govt','Government ID'+(!st?' \u2713':''),!st?'on':'')+'</div>';
+   if(st)h+='<div class="sub">Use your college ID card. No government document needed.</div><select id="col">'+COLLEGES.map(function(c){return '<option'+(c===u.college?' selected':'')+'>'+c+'</option>'}).join('')+'</select><input type="text" id="sid" value="'+u.sid+'" maxlength="16" placeholder="Enrolment number">';
+   else h+='<select id="doc">'+['Aadhaar','Driving licence','Passport'].map(function(c){return '<option'+(c===u.doc?' selected':'')+'>'+c+'</option>'}).join('')+'</select>';
+   h+='<div class="sub" style="margin-top:10px">Photo of your '+(st?'student ID card':'ID')+' (front)</div><input type="file" id="idf" accept="image/*" style="width:100%;margin-top:4px;font:inherit;color:var(--ink)">';
+   if(u.file)h+='<div class="idcard"><div class="phb">'+(u.img?'<img alt="ID photo" src="'+u.img+'">':u.n[0])+'</div><div class="sub"><b>'+u.file+'</b><br>'+(st?u.full+' \u00b7 '+u.college:u.full+' \u00b7 '+u.doc)+'<br>Shown here only. Not uploaded anywhere.</div></div>';
+   h+='<div class="row" style="margin-top:10px"><label class="sub"><input type="radio" name="g" value="F"'+(u.g==='F'?' checked':'')+'> ID shows: woman</label><label class="sub"><input type="radio" name="g" value="M"'+(u.g==='M'?' checked':'')+'> ID shows: man</label></div><div class="msg">'+u.msg+'</div><div class="row">'+bt('sampleid','Use a sample ID')+bt('idnext','Continue to selfie','p',!u.file)+'</div>'}
+  if(u.step==3||u.step==4){var P3=['Look straight at the camera','Turn your head slightly left','Blink twice','Matching your face with the photo on your ID...'];
+   h+='<div class="sub">Step 3 of 3: selfie check. A quick live check so nobody can use someone else\'s photo.</div><div class="vf'+(u.step==4?' go':'')+'"><div class="oval">'+(u.selfie?'<img alt="Your selfie" src="'+u.selfie+'">':u.n[0])+'</div><div class="pr">'+(u.step==3?'Fit your face in the oval':P3[Math.min(u.live,3)])+'</div><div class="dots">'+[0,1,2,3].map(function(i){return '<i class="'+(u.step==4&&u.live>i?'on':'')+'"></i>'}).join('')+'</div></div><div class="sub" style="margin-top:6px">Your browser cannot open the camera in this demo. Add a selfie photo below, or skip it and run the check with the sample face.</div><input type="file" id="sf" accept="image/*" capture="user" style="width:100%;margin-top:4px;font:inherit;color:var(--ink)"><div class="row">'+bt('back2','Back')+bt('live','Start selfie check','p',u.step==4)+'</div>'}
+  return h}
+ if(s==='idle')return h+idv(u)+'<div class="sub" style="margin-top:8px">'+(!u.A?'Tap the map to set your start.':!u.B?'Start set. Tap a destination to walk, or go online as a buddy.':'Route ready.')+'</div><div class="msg">'+u.note+'</div>'+routeCards(u)+'<label class="sub" style="display:flex;gap:8px;margin-top:8px"><input type="checkbox" id="wo"'+(u.wo?' checked':'')+(u.g!=='F'?' disabled':'')+'> Women only: match only with women (simulated check)'+(u.g!=='F'?' (needs a simulated woman result)':'')+'</label><div class="row">'+bt('gps','Use demo location')+bt('clear','Clear')+'</div><div class="row">'+bt('find','Find a walking buddy','p',!(u.A&&u.B))+bt('online','Go online as buddy','',!u.A)+'</div>';
+ if(s==='online')return h+'<div class="banner green">You are online as a buddy at the marked spot.</div><div class="sub">Walk requests from users who passed the simulated checks appear here.'+(u.wo?' Women-only is on.':'')+'</div><div class="row">'+bt('off','Go offline')+'</div>';
+ if(s==='searching')return h+'<div class="banner">Looking for a buddy'+(u.wo?' (women only)':'')+'...</div><div class="sub">'+(u.note||'Open the other user\'s tab, verify, and tap "Go online as buddy". The request arrives live.')+'</div><div class="row">'+bt('cancel','Cancel search')+'</div>'+rankHtml(u);
+ if(s==='incoming'){var f=U[u.from],n=unsafeN(f.rt);return h+'<div class="banner green">Walk request from '+f.n+'</div><div>'+badge(f)+'</div><div class="sub" style="margin-top:8px">Route '+(f.rt.total/1000).toFixed(1)+' km, about '+Math.max(1,Math.round(f.rt.total/80))+' min, safety score '+safetyScore(f.rt)+'. Meet at the marked public spot. You only see the route, meetup point and ETA, not their home or location history.'+(n?'<br><b>'+n+' reported unsafe spot'+(n>1?'s':'')+' near this route.</b>':'')+'</div><div class="row">'+bt('acc','Accept and start walk','p')+bt('dec','Decline')+'</div>'}
+ if(s==='walk')return h+'<div class="banner" id="status">'+(el<4000?'Heading to the meetup point':'Walking together to your destination')+'</div><span class="pill">Check-in due in <span id="due">'+fmt(u.due)+'</span></span>'+escCard(u)+'<div class="row">'+bt('chk','Check in: I\'m safe','p')+bt('stuck','Test: stop moving (starts staged check)')+bt('fake','Fake call')+bt('sos','Silent SOS','d')+'</div><div class="sub" style="font-size:12px;margin-top:6px">Prototype simulation of emergency-service integration. No real call is made.</div>';
+ if(s==='alert')return h+(u.sos?'<div class="sub">Silent SOS sent. Nothing changed on your screen. The simulated security desk has been alerted.</div>':'<div class="banner red">Alert raised (simulated). Trusted contacts and the security desk have been alerted.</div>')+'<div class="sub" style="margin-top:6px">Status: '+(alerts[0]?alerts[0].s:'')+'</div>';
+ return h+'<div class="banner '+endCls+'">'+endMsg+'</div><div class="row">'+bt('again','Run demo again','p')+'</div>';
+}
+function desk(){
+ var h='<h2>Security desk</h2><div class="stats"><div><b>'+openAl()+'</b>Live alerts</div><div><b>'+(phase==='walk'?1:0)+'</b>Active walks</div><div><b>'+U.filter(function(u){return u.v}).length+'</b>Passed demo checks</div><div><b>'+reps+'</b>Unsafe reports</div></div><ul>';
+ h+=alerts.length?alerts.map(function(a){return '<li class="a">'+a.t+' '+a.who+': '+a.why+'<br><span class="sub">Status: '+a.s+' \u00b7 '+(a.rev?'Exact location, access logged \u00b7 Nearest: '+nearTxt(a.pos):'Approximate area only')+'</span><div class="row">'+bt('loc:'+a.id,'Show on map')+(a.rev?'':bt('rev:'+a.id,'Reveal exact location'))+(a.s==='New'?bt('disp:'+a.id,'Simulate responder dispatch','d'):'')+(a.s!=='Resolved'?bt('res:'+a.id,'Mark resolved'):'')+'</div></li>'}).join(''):'<li>No alerts. Start a walk and press Silent SOS, or let a check-in expire.</li>';
+ h+='</ul><div class="row">'+bt('rep:w','Flag: unsafe for women',reportMode==='w'?'p':'')+bt('rep:a','Flag: accident-prone',reportMode==='a'?'p':'')+bt('rep:r','Flag: robbery spot',reportMode==='r'?'p':'')+bt('safe','Help places: '+(showSafe?'on':'off'),showSafe?'p':'')+bt('ppl','Users: '+(showU?'on':'off'),showU?'p':'')+bt('simsos','Test: SOS call','d')+bt('again','Reset demo')+'</div><div class="sub" style="margin-top:6px">When on, tap the map to mark an unsafe spot. Requests whose route passes one show a warning.<br><b>Prototype simulation of emergency-service integration.</b> A production version would require formal integration with emergency services and verified escalation protocols.</div>'+crowdHtml()+'<h2 style="margin-top:12px">Activity</h2><ul>'+(events.slice(0,8).map(function(e){return '<li class="'+e.k+'">'+e.t+'  '+e.m+'</li>'}).join('')||'<li>No activity yet.</li>')+'</ul>';
+ return h}
+function tryMatch(){U.forEach(function(s){if(s.st!=='searching'||s.to!=null)return;var n='';U.forEach(function(b){if(b===s||b.st!=='online'||s.skip===b.i||s.to!=null)return;
+ if(s.wo&&b.g!=='F'){n='A buddy is online, but is not a verified woman (women only is on).';return}
+ if(b.wo&&s.g!=='F'){n='A buddy is online, but accepts women only.';return}
+ s.to=b.i;b.st='incoming';b.from=s.i;n='';ev('Request sent to '+b.n+' (match score '+liveScore(s,b)+')'+(s.wo?' (women-only match)':''))});if(s.to==null)s.note=n})}
+var ac=null;
+function siren(sec){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sawtooth';g.gain.value=.05;o.connect(g);g.connect(ac.destination);for(var i=0;i<sec*2;i++)o.frequency.setValueAtTime(i%2?950:650,t+i*.5);o.start();o.stop(t+sec)}catch(e){}}
+function near(){var u=U[tab],p=u&&u.mk?u.mk.p:null;if(!p)return'<li class="sub">Set a start point to see the nearest help.</li>';
+ return['hospital','police','safe'].map(function(t){var r=nearOf(t,p);return'<li><span class="sub">'+ICO[t]+'</span> '+r.q.n+' <b>'+r.d+' m</b> <span class="sub">(~'+Math.max(1,Math.round(r.d/80))+' min walk)</span></li>'}).join('')}
+function sendPatrol(f,to,label,cb){var rt=route(nearest(f),nearest(to));if(!rt)return;var P=mk(rt),m=dot(P.pts[0],'#2563eb',label),t0=Date.now();
+ var iv=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/12000);m.p=at(P,P.total*k);draw();if(k>=1){clearInterval(iv);ev(label+' unit reached the scene');if(cb)cb();setTimeout(function(){rm(m)},6000)}},60)}
+function policeCall(pos,who){var st=nearOf('police',pos),t=$('#polt'),q=$('#pols');siren(8);$('#pol').classList.remove('hide');
+ t.textContent='Simulating a call to the police control room...';q.textContent=who+' triggered a robbery alert. No real call is made.';
+ setTimeout(function(){t.textContent='Simulated: control room connected';q.textContent='In production, verified escalation protocols would apply here.'},2000);
+ setTimeout(function(){t.textContent='Simulated: patrol unit dispatched';q.textContent=st.q.n+' \u00b7 '+st.d+' m away \u00b7 ETA '+Math.max(1,Math.round(st.d/200))+' min';
+  sendPatrol(st.q,pos,'Police (simulated)',function(){t.textContent='Simulated: patrol unit on scene';q.textContent='The simulated unit has reached the marked location.';setTimeout(function(){$('#pol').classList.add('hide')},3500)})},4000);
+ ev('SIMULATED police escalation for '+who+': robbery. Simulated unit sent from '+st.q.n,'a')}
+function crowdAlert(rob){var c=crowd[Math.floor(Math.random()*crowd.length)],why=rob?'Robbery: simulated police escalation':'Silent SOS',pp={x:c.p.x,y:c.p.y};
+ var am=dot(coarse(pp),'#e5484d',c.n+' alert');alerts.unshift({id:aid++,who:c.n,why:why,t:nowT(),pos:pp,m:am,rev:0,s:'New'});ev('ALERT from '+c.n+' ('+why+'): desk sees the approximate area only','a');
+ if(rob){reveal(alerts[0],'robbery, simulated escalation');policeCall(pp,c.n)}else{siren(2);toast('Simulated SOS call from '+c.n+'. No real call is made.')}}
+var CN=['Aarav','Diya','Kabir','Meera','Ishaan','Anika','Vihaan','Sara','Arjun','Tanvi','Neha','Dev','Riya','Kunal','Pooja','Sameer','Isha','Yash','Kavya','Manav','Zoya','Nikhil','Tara','Om'];
+function mkCrowd(){var Rc=rng(42);for(var i=0;i<CN.length;i++){var a=Math.floor(Rc()*N.length),b=Math.floor(Rc()*N.length);if(!adj[a].length||!adj[b].length){i--;continue}var rt=route(a,b);if(!rt||rt.length<3){i--;continue}
+ var P=mk(rt),d=Rc()*P.total;crowd.push({n:CN[i],P:P,d:d,dir:1,v:Rc()*.8+.5,s:['walking','walking','online','idle'][i%4],g:i%3?'F':'M',p:at(P,d),spd:Math.round(68+Rc()*30),rate:Math.round((3.2+Rc()*1.8)*10)/10,walks:Math.floor(Rc()*60),done:Math.round((.8+Rc()*.2)*100)/100,age:19+Math.floor(Rc()*25),rep:(function(r){return r<.12?3:r<.22?2:r<.4?1:0})(Rc()),av:Rc()<.12?'busy':'free',delay:Math.floor(Rc()*5),wo:i%3?Rc()<.4:false,off:{x:(Rc()-.5)*2000,y:(Rc()-.5)*2000},doff:{x:(Rc()-.5)*1400,y:(Rc()-.5)*1400}})}}
+function crowdTick(){var ch=0;crowd.forEach(function(c){if(c.s!=='walking')return;c.d+=c.dir*c.v*5;if(c.d>c.P.total||c.d<0){c.dir*=-1;c.d=Math.max(0,Math.min(c.P.total,c.d))}c.p=at(c.P,c.d);ch=1});if(ch&&showU&&phase!=='walk')draw()}
+function crowdHtml(){var w=0,o=0,i=0;crowd.forEach(function(c){c.s==='walking'?w++:c.s==='online'?o++:i++});
+ return'<h2 style="margin-top:12px">Out walking now ('+crowd.length+')</h2><div class="stats"><div><b>'+w+'</b>Walking</div><div><b>'+o+'</b>Buddies online</div><div><b>'+i+'</b>Idle</div></div><ul style="max-height:170px;overflow:auto">'+crowd.map(function(c,k){return'<li>'+c.n+' <span class="pill">'+c.s+'</span> '+(c.g==='F'?'<span class="pill">woman (simulated)</span>':'')+' <button data-a="cl:'+k+'" style="min-width:0;flex:none;padding:3px 9px;float:right">Show</button></li>'}).join('')+'</ul>'}
+var hist=[],RET=90,hadH=false;
+function coarse(p){return{x:Math.round(p.x/240)*240,y:Math.round(p.y/240)*240}}
+function vpos(m){var o=-1;U.forEach(function(u){if(u.mk===m)o=u.i});if(o<0||o===tab)return m.p;
+ if(alerts.some(function(a){return a.who===U[o].n&&a.rev&&a.s!=='Resolved'}))return m.p;var c=coarse(m.p);c.cs=1;return c}
+function reveal(a,why){if(!a||a.rev)return;a.rev=1;if(a.m)a.m.p=a.pos;ev('Security desk viewed the exact location of '+a.who+' ('+why+'). Access logged.')}
+function privHtml(){var sh=phase==='walk'?['Live, route only to buddy and Mom','green']:phase==='alert'?['Exact location to Mom and desk (alert)','red']:['Off. Nothing is shared.',''];
+ return'<h2>Privacy and data</h2><ul><li><b>Location sharing</b><br><span class="pill '+sh[1]+'">'+sh[0]+'</span><div class="sub">Exact live location is shared only during an active walk or alert.</div></li>'+
+ '<li><b>Buddy sees</b><div class="sub">Route, meetup point and ETA. Not your home, history, or anything before the walk.</div></li>'+
+ '<li><b>Security desk sees</b><div class="sub">An approximate area (about 240 m). Exact location is revealed only when an alert needs it, and every reveal is logged.</div></li>'+
+ '<li><b>Location history</b><div class="sub"><span id="hn">'+hist.length+'</span> points stored, auto-deleted after '+RET+' s. <span id="ho"></span> Demo setting; a real policy would use a longer period, such as 24 hours.</div><div class="row">'+bt('wipe','Delete now')+'</div></li>'+
+ '<li><b>ID and selfie</b><div class="sub">Not stored by Walk-with-me. The verification provider returns only a result. What is kept per person: '+U.map(function(u){return u.n+' ('+(u.v?'phone verified, simulated checks passed':'not verified')+')'}).join(', ')+'.</div></li></ul><div class="sub" style="font-size:12px;margin-top:6px">Demo: all of this lives in this page\u2019s memory only.</div>'}
+setInterval(function(){var n=Date.now();if(phase==='walk'||phase==='alert')[SI,BI].forEach(function(i){var m=U[i].mk;if(m)hist.push({t:n,who:U[i].n,x:m.p.x,y:m.p.y})});
+ hist=hist.filter(function(h){return n-h.t<RET*1000});var e=$('#hn');if(e)e.textContent=hist.length;var o=$('#ho');if(o)o.textContent=hist.length?'Oldest: '+Math.round((n-hist[0].t)/1000)+' s.':'';
+ if(hist.length)hadH=true;else if(hadH){hadH=false;ev('Location history auto-deleted after '+RET+' s')}},1000);
+var PA=[{rate:4.9,walks:41,done:.97,age:26,rep:0,spd:82},{rate:4.7,walks:18,done:.94,age:29,rep:1,spd:78}];
+function riskAt(x,y){var r=0;zones.forEach(function(z){var d=Math.hypot(x-z.x,y-z.y);if(d<170)r+=(z.t==='a'?.6:1)*(1-d/170)});return r}
+function helpAt(x,y){return POI.some(function(q){return Math.hypot(x-q.x,y-q.y)<260})}
+function safetyScore(P){var n=Math.max(8,Math.round(P.total/40)),r=0,h=0;for(var k=0;k<=n;k++){var p=at(P,P.total*k/n);r+=riskAt(p.x,p.y);if(helpAt(p.x,p.y))h++}r/=n+1;h/=n+1;
+ return Math.round(Math.max(8,Math.min(99,98-85*Math.min(1,r/.28)-12*(1-h))))}
+function ropts(u){var key=[u.A.x,u.A.y,u.B.x,u.B.y,zones.length].join();if(u.rk0===key)return u.ro;u.rk0=key;u.ro=[];
+ var s0=nearest(u.A),t0=nearest(u.B),sh=route(s0,t0);if(!sh)return u.ro;var SH=mk(sh),best=null;
+ [1.5,3,6,12].forEach(function(k){var r=route(s0,t0,function(a,e){var x=(N[a].x+N[e.v].x)/2,y=(N[a].y+N[e.v].y)/2;return 1+k*riskAt(x,y)-(helpAt(x,y)?.08:0)});if(!r)return;var P=mk(r);if(P.total>SH.total*1.35)return;var sc=safetyScore(P);if(!best||sc>best.sc||(sc===best.sc&&P.total<best.P.total))best={P:P,sc:sc}});
+ var sb=safetyScore(SH);function R(id,tag,P,sc){return{id:id,tag:tag,P:P,safe:sc,km:(P.total/1000).toFixed(1),min:Math.max(1,Math.round(P.total/80)),z:unsafeN(P)}}
+ u.ro=(best&&best.sc>sb+2&&Math.abs(best.P.total-SH.total)>20)?[R('A','Safest practical route',best.P,best.sc),R('B','Shortest route',SH,sb)]:[R('A','Shortest and safest',SH,sb)];
+ if(!u.ro.some(function(x){return x.id===u.rsel}))u.rsel='A';return u.ro}
+function routeCards(u){if(!u.A||!u.B)return'';var ro=ropts(u);if(!ro.length)return'';
+ return'<div style="margin-top:10px;font-weight:600">Route options</div>'+ro.map(function(r){var on=u.rsel===r.id;
+  return'<div class="panel" style="margin-top:6px;padding:10px;background:var(--bg);'+(on?'border-color:var(--safe)':'')+'"><b>Route '+r.id+'</b> <span class="sub">'+r.tag+' \u00b7 '+r.z+' flagged zone'+(r.z===1?'':'s')+' on the way</span><div class="stats" style="margin-top:6px"><div><b>'+r.km+' km</b>Distance</div><div><b>'+r.min+' min</b>Walk</div><div><b>'+r.safe+'</b>Safety score</div></div><div class="row">'+bt('rsel:'+r.id,on?'Selected':'Choose route '+r.id,on?'p':'')+'</div></div>'}).join('')+(ro.length===1?'<div class="sub" style="font-size:12px;margin-top:6px">'+(ro[0].safe<60?'No safer route within 35% of the shortest distance was found. Take extra care on this one.':'Here the shortest route is also the safest practical one.')+'</div>':'<div class="sub" style="font-size:12px;margin-top:6px">The safest practical route stays within 35% of the shortest distance.</div>')}
+function overlap(R,Q){var n=30,hit=0;for(var k=0;k<=n;k++){var p=at(R,R.total*k/n),ok=0;for(var j=0;j<=60;j++){var q=at(Q,Q.total*j/60);if(Math.hypot(p.x-q.x,p.y-q.y)<120){ok=1;break}}hit+=ok}return hit/(n+1)}
+function scoreC(u,c,me){var ex=[],cl=function(x){return Math.max(0,Math.min(1,x))},d=Math.hypot(c.p.x-u.A.x,c.p.y-u.A.y),eta=d/c.spd+c.delay,dd=Math.hypot(c.dp.x-u.B.x,c.dp.y-u.B.y),ov=c.P?overlap(u.rt,c.P):1;
+ if(u.wo&&c.g!=='F')ex.push('women-only requested');if(c.wo&&u.g!=='F')ex.push('accepts women only');if(c.av==='busy')ex.push('not available now');if(c.rep>=3)ex.push('previous reports');
+ var q={ov:25*(.75*ov+.25*cl(1-dd/600)),di:15*cl(1-d/1200),eta:15*cl(1-eta/15),pf:6+5*(1-cl(Math.abs(c.age-me.age)/15))+4*(1-cl(Math.abs(c.spd-me.spd)/30)),rl:10*cl((c.rate-3)/2)+6*c.done+4*cl(c.walks/30),sf:c.rep===0?10:c.rep===1?5:c.rep===2?1:0},t=0;
+ for(var k in q){t+=q[k];q[k]=Math.round(q[k]*10)/10}return{c:c,ex:ex,s:Math.round(t),p:q,ov:ov,eta:eta}}
+function rank(u){var o=U[1-u.i],key=[u.A.x,u.A.y,u.B.x,u.B.y,u.rt.total,u.wo,o.st,o.v,o.wo,o.A?o.A.x:0].join();if(u.rk===key)return u.rr;var me=PA[u.i],L=[];
+ if(o.v&&o.A&&(o.st==='online'||(o.st==='incoming'&&o.from===u.i))){var a=PA[o.i];L.push({n:o.n,live:1,g:o.g,wo:o.wo,p:o.A,P:null,dp:u.B,rate:a.rate,walks:a.walks,done:a.done,age:a.age,rep:a.rep,spd:a.spd,av:'free',delay:0})}
+ crowd.forEach(function(c){if(c.s!=='online')return;var p=snap({x:u.A.x+c.off.x,y:u.A.y+c.off.y}),dp={x:u.B.x+c.doff.x,y:u.B.y+c.doff.y},Q=route(nearest(p),nearest(dp));
+  L.push({n:c.n,sim:1,g:c.g,wo:c.wo,p:p,P:Q?mk(Q):null,dp:Q?Q[Q.length-1]:dp,rate:c.rate,walks:c.walks,done:c.done,age:c.age,rep:c.rep,spd:c.spd,av:c.av,delay:c.delay})});
+ var R=L.map(function(c){return scoreC(u,c,me)});R.sort(function(a,b){return(a.ex.length?1:0)-(b.ex.length?1:0)||b.s-a.s});u.rk=key;u.rr=R;return R}
+function liveScore(s,b){var r=rank(s).filter(function(x){return x.c.live&&x.c.n===b.n})[0];return r?r.s:'n/a'}
+function rankHtml(u){if(!u.rt||!u.A||!u.B)return'';var R=rank(u),top=R[0]&&!R[0].ex.length?R[0]:null;
+ return'<div style="margin-top:10px;font-weight:600">Match candidates</div><ul>'+R.map(function(r,k){var c=r.c;
+  if(r.ex.length)return'<li class="sub" style="opacity:.7">'+c.n+(c.live?' (live)':' (simulated)')+' \u00b7 excluded: '+r.ex.join(', ')+'</li>';
+  return'<li><b style="float:right;font-size:20px">'+r.s+'</b>'+(r===top?'<span class="pill green">Best match</span> ':'')+c.n+(c.live?' <span class="pill">live</span>':' <span class="pill">simulated</span>')+'<div class="sub">'+(c.P?'Route overlap '+Math.round(r.ov*100)+'%':'Joins your route')+' \u00b7 meets in '+Math.max(1,Math.round(r.eta))+' min \u00b7 rating '+c.rate+' \u00b7 '+c.walks+' walks \u00b7 '+c.rep+' report'+(c.rep===1?'':'s')+'</div><div class="sub" style="font-size:12px">Route '+r.p.ov+'/25 \u00b7 Distance '+r.p.di+'/15 \u00b7 ETA '+r.p.eta+'/15 \u00b7 Preferences '+r.p.pf+'/15 \u00b7 Reliability '+r.p.rl+'/20 \u00b7 Safety history '+r.p.sf+'/10</div></li>'}).join('')+'</ul><div class="sub" style="font-size:12px">Score out of 100. Simulated candidates are generated around your start for the demo, and only live buddies can accept.'+(top&&top.c.sim?' The best match here is simulated, so the request goes to the best live buddy.':'')+'</div>'}
+function startEsc(i){if(esc||phase!=='walk')return;esc={i:i,s:1,n:0};paused=true;ev(U[i].n+': no movement detected (stage 1 of 5). Waiting a moment before asking.')}
+function cancelEsc(m){esc=null;paused=false;last=null;ev(m)}
+function escStep(){var D=[3,6,5,6],w=U[esc.i],b=U[esc.i===SI?BI:SI];esc.n++;if(esc.n<D[esc.s-1])return;esc.n=0;esc.s++;
+ if(esc.s>=5){var i=esc.i;esc=null;paused=false;return escalate(i,'No response after staged checks')}
+ if(esc.s===3)siren(1);
+ ev([,,w.n+': asked "Are you okay?" (stage 2 of 5)',w.n+': "We\u2019re checking on you" (stage 3 of 5)','Calling and notifying '+b.n+' (stage 4 of 5, simulated call)'][esc.s])}
+function escCard(u){if(!esc)return'';var w=U[esc.i];
+ if(esc.i===u.i){if(esc.s===1)return'<div class="ask">No movement detected. Waiting a moment before asking.</div>';
+  return'<div class="ask">'+['','','<b>Are you okay?</b> You stopped moving.','<b>We are checking on you.</b> Please respond.','<b>We are calling and notifying your buddy.</b> Please respond.'][esc.s]+'<div class="row">'+bt('ok','I am okay','p')+'</div></div>'}
+ if(esc.s>=4)return'<div class="ask"><b>'+w.n+' has not responded.</b> Simulated call to you. Can you see or reach them?<div class="row">'+bt('bfine','They are fine','p')+bt('bno','Cannot reach them','d')+'</div></div>';
+ return'<div class="ask">Monitoring: no movement detected for '+w.n+'.</div>'}
+function escTrack(){if(!esc)return'';var T=['No movement detected','Ask: \u201cAre you okay?\u201d','\u201cWe\u2019re checking on you\u201d','Call and notify the buddy','Escalate to security desk and emergency contact'];
+ return'<h2 style="margin-top:12px">Staged check</h2><ul>'+T.map(function(t,k){return'<li'+(k+1===esc.s?' class="a"':'')+'>'+(k+1<esc.s?'\u2713 ':k+1===esc.s?'\u25b6 ':'\u25cb ')+'Stage '+(k+1)+': '+t+'</li>'}).join('')+'</ul><div class="sub" style="font-size:12px">Several chances to respond before anyone is alerted, which reduces false alarms. Demo timings are compressed; escalation to the desk and contact is simulated.</div>'}
+function prog(){if(phase==='end')return 1;if(!main)return 0;if(el<4000)return meetD*(el/4000)/total;return(meetD+(total-meetD)*Math.min(1,(el-4000)/6000))/total}
+function cont(){var s=phase==='walk'?['Sharing location','']:phase==='alert'?['Alerted, location sent','red']:phase==='end'&&endCls?['Told they arrived safe','green']:['Standby',''];
+ return '<h2 style="margin-top:12px">Who gets told</h2><ul><li>Mom <span class="pill '+s[1]+'">'+s[0]+'</span></li></ul><h2 style="margin-top:12px">Closest help</h2><ul id="near">'+near()+'</ul>'}
+function live(){var h='<h2>On the walk</h2>';
+ if(!main||phase==='')return h+'<div class="sub">Nobody is walking yet. Run the simulated identity checks for both people, plan a route in one tab, and have the other go online as a buddy.</div>'+cont();
+ var pg=prog(),r=Math.round(pg*100);
+ return h+'<div class="sub">'+U[SI].n+' + '+U[BI].n+' \u00b7 '+(total/1000).toFixed(1)+' km</div><div class="bar"><i id="pbar" style="width:'+r+'%"></i></div><div class="stats"><div><b id="ppct">'+r+'%</b>Progress</div><div><b id="peta">'+Math.max(0,Math.ceil(total*(1-pg)/80))+' min</b>ETA</div><div><b>'+(phase==='walk'?'Live':phase==='alert'?'Alert':'Done')+'</b>Status</div></div><div class="row">'+bt('sp','Speed: '+SP+'x')+'</div>'+escTrack()+cont()}
+function chips(){var s=phase==='walk'?['Walk on','green']:phase==='alert'?['ALERT active','red']:phase==='end'?['Walk ended','']:['Quiet',''];
+ return '<span class="pill '+s[1]+'">'+s[0]+'</span> <span class="pill">'+openAl()+' open alerts</span> <span class="pill">'+U.filter(function(u){return u.v}).length+' passed demo checks</span> <span class="pill">'+reps+' unsafe reports</span>'}
+function render(){
+ tryMatch();
+ $('#tabs').innerHTML=[0,1].map(function(i){var t=U[i].n+(U[i].v?' \u2714':'');return '<button data-a="tab:'+i+'" class="'+(tab==i?'on':'')+'">'+t+'</button>'}).join('');
+ $('#panel').innerHTML=userPanel(U[tab]);$('#desk').innerHTML=desk();$('#live').innerHTML=live();$('#chips').innerHTML=chips();$('#priv').innerHTML=privHtml();draw();
+}
+function startWalk(si,bi){
+ var s=U[si],b=U[bi];SI=si;BI=bi;main=s.rt;total=main.total;meetD=total*.25;meet=at(main,meetD);
+ var bp=route(nearest(b.A),nearest(meet))||[{x:b.A.x,y:b.A.y}];bp.push({x:meet.x,y:meet.y});bud=mk(bp);
+ rm(s.mk);rm(b.mk);s.mk=dot(main.pts[0],s.c,s.n);b.mk=dot(bud.pts[0],b.c,b.n);line=main;
+ s.st=b.st='walk';s.due=b.due=40;phase='walk';esc=null;el=0;last=null;paused=false;asking=-1;s.to=null;b.from=null;
+ S=Math.max(S,.7);clearInterval(tm);tm=setInterval(tick,1000);cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+ ev('Walk started: '+s.n+' and '+b.n+' (both verified)');
+}
+function place(){
+ var a,b,e=$('#status');
+ if(el<4000){var f=el/4000;a=at(main,meetD*f);b=at(bud,bud.total*f);if(e)e.textContent='Heading to the meetup point'}
+ else{var g=(el-4000)/6000;a=at(main,meetD+(total-meetD)*g);b=a;if(e)e.textContent='Walking together to your destination'}
+ U[SI].mk.p=a;U[BI].mk.p=b;cX=a.x;cY=a.y;
+ var pg=prog(),pb=$('#pbar');if(pb){pb.style.width=Math.round(pg*100)+'%';$('#ppct').textContent=Math.round(pg*100)+'%';$('#peta').textContent=Math.max(0,Math.ceil(total*(1-pg)/80))+' min'}
+}
+function frame(ts){
+ if(phase!=='walk')return;
+ if(last===null)last=ts;if(!paused)el+=(ts-last)*SP;last=ts;place();draw();
+ if(el>=10000){arrive();return}
+ raf=requestAnimationFrame(frame);
+}
+function tick(){
+ if(phase!=='walk')return;
+ [SI,BI].forEach(function(i){var u=U[i];u.due--;if(u.due<=0&&phase==='walk')escalate(i,'Missed check-in')});
+ if(phase==='walk'&&esc)escStep();
+ var nb=$('#near');if(nb)nb.innerHTML=near();var d=$('#due');if(d&&tab<2)d.textContent=fmt(U[tab].due);var q=$('#askt');if(q)q.textContent=Math.max(askN,0);
+}
+function arrive(){phase='end';esc=null;clearInterval(tm);U[SI].st=U[BI].st='end';endMsg='Reached the destination safely. Trusted contacts were told.';endCls='green';ev('Both reached safely. Contacts notified.')}
+function escalate(i,why){
+ if(phase!=='walk')return;phase='alert';paused=true;clearInterval(tm);asking=-1;esc=null;var u=U[i];
+ var am=dot(coarse(u.mk.p),'#e5484d','Alert');if(why==='Silent SOS'){u.sos=true;siren(2);toast('Simulated SOS call to the security desk from '+u.n+'. No real call is made.')}
+ alerts.unshift({id:aid++,who:u.n,why:why,t:nowT(),pos:u.mk.p,hp:helpD(u.mk.p),m:am,rev:0,s:'New'});U[SI].st=U[BI].st='alert';
+ ev('ALERT from '+u.n+' ('+why+'): exact location shared for the alert; the desk sees only the approximate area until it reveals it.','a');
+}
+function act(a){
+ var p=a.split(':'),k=p[0],u=U[tab],i;
+ if(k==='tab'){tab=+p[1];return render()}
+ if(k==='again'){cancelAnimationFrame(raf);clearInterval(tm);phase='';paused=false;asking=-1;esc=null;marks=[];line=null;zones=seedZones();alerts=[];reps=0;events=[];U.forEach(function(x){fresh(x,0)});cX=NX*G*.45;cY=NY*G*.5;S=.45;reportMode=false;draw();return render()}
+ if(k==='rep'){reportMode=reportMode===p[1]?false:p[1];return render()}
+ if(k==='ppl'){showU=!showU;draw();return render()}
+ if(k==='wipe'){hist=[];hadH=false;ev('Location history deleted on request');return}
+ if(k==='simsos')return crowdAlert(false);
+ if(k==='cl'){var c=crowd[+p[1]],cp=coarse(c.p);cX=cp.x;cY=cp.y;S=.7;draw();return}
+ if(k==='safe'){showSafe=!showSafe;draw();return render()}
+ if(k==='sp'){SP=SP%3+1;return render()}
+ if(k==='disp'||k==='res'||k==='loc'||k==='rev'){var al=alerts.filter(function(x){return x.id==p[1]})[0];if(!al)return;
+  if(k==='rev'){reveal(al,'operator request');return}
+  if(k==='loc'){var lp=al.rev?al.pos:coarse(al.pos);cX=lp.x;cY=lp.y;S=al.rev?1:.6;draw();return}
+  al.s=k==='disp'?'Responder dispatched (simulated)':'Resolved';if(k==='disp'){reveal(al,'responder dispatched');var ps2=nearOf('police',al.pos);sendPatrol(ps2.q,al.pos,'Police (simulated)')}
+  if(k==='res'&&!openAl()&&phase==='alert'){phase='end';U[SI].st=U[BI].st='end';endMsg='Alert resolved by the security desk. Walk closed.';endCls=''}
+  return ev('Security desk: alert from '+al.who+' is now "'+al.s+'"')}
+ if(!u)return;
+ if(k==='otp'){var ph=($('#ph')?$('#ph').value:u.ph).replace(/\D/g,'');if(ph.length!==10){u.msg='Enter a 10-digit mobile number.';return render()}
+  u.ph=ph;u.otp=String(100000+Math.floor(Math.random()*900000));u.step=1;u.msg='';u.tries=0;toast('SMS to +91 '+ph+': your Walk-with-me code is '+u.otp+' (demo)');return ev(u.n+': OTP sent')}
+ if(k==='vfy'){var c=$('#otp').value.trim();if(c===u.otp){u.step=2;u.msg='';return ev(u.n+': phone verified by OTP')}
+  u.tries++;if(u.tries>=3){u.step=0;u.msg='Too many wrong codes. Request a new OTP.'}else u.msg='Wrong code. '+(3-u.tries)+' tries left.';return render()}
+if(k==='idt'){u.idt=p[1];u.file='';u.img=null;u.msg='';return render()}
+ if(k==='sampleid'){u.file=u.idt==='student'?'college-id-sample.jpg':'govt-id-sample.jpg';u.img=null;u.msg='';return render()}
+ if(k==='idnext'){var r=document.querySelector('input[name=g]:checked');u.g=r?r.value:u.g;if(u.idt==='student'&&(u.sid||'').trim().length<5){u.msg='Enter your enrolment number (at least 5 characters).';return render()}u.msg='';u.step=3;return ev(u.n+': '+(u.idt==='student'?'student ID ('+u.college+')':'government ID')+' added')}
+ if(k==='back2'){u.step=2;u.live=0;return render()}
+ if(k==='live'){u.step=4;u.live=0;render();var run=function(){u.live++;render();if(u.live<4)setTimeout(run,1100);else setTimeout(function(){u.v=true;u.st='idle';ev(u.n+': selfie matched to ID (demo), '+(u.idt==='student'?'verified student':'ID verified')+(u.g==='F'?', women-only matching unlocked':''))},900)};setTimeout(run,700);return}
+  if(k==='gps'){var q=N[nearest({x:NX*G*(u.i?.55:.3),y:NY*G*(u.i?.35:.7)})];cX=q.x;cY=q.y;S=.6;u.A=snap(q);rm(u.mk);u.mk=dot(u.A,u.c,u.n);return render()}
+ if(k==='clear'){rm(u.mk);rm(u.mB);u.A=u.B=u.mk=u.mB=null;u.note='';line=null;draw();return render()}
+ if(k==='find'){var ro=ropts(u),rt=(ro.filter(function(x){return x.id===u.rsel})[0]||ro[0]||{}).P||mk([u.A,u.B]);if(rt.total<150){u.note='Pick a destination farther from the start.';return render()}
+  u.rt=rt;u.note='';line=rt;fit(rt);u.st='searching';u.to=null;u.skip=null;return ev(u.n+' is looking for a walking buddy')}
+ if(k==='online'){u.st='online';return ev(u.n+' is online as a buddy')}
+ if(k==='off'){u.st='idle';return render()}
+ if(k==='cancel'){if(u.to!=null){var b=U[u.to];if(b.st==='incoming'){b.st='online';b.from=null}u.to=null}u.st='idle';line=null;draw();return render()}
+ if(k==='acc')return startWalk(u.from,u.i);
+ if(k==='dec'){var s=U[u.from];s.skip=u.i;s.to=null;u.st='online';u.from=null;return ev(u.n+' declined the request')}
+ if(k==='chk'){u.due=40;return ev(u.n+' checked in')}
+ if(k==='stuck')return startEsc(u.i);
+ if(k==='ok'){if(esc)cancelEsc(U[esc.i].n+' confirmed they are okay. Staged check cancelled, no alert raised.');return}
+ if(k==='rsel'){var rr=ropts(u).filter(function(x){return x.id===p[1]})[0];if(rr){u.rsel=rr.id;draw();render()}return}
+ if(k==='bfine'){if(esc)cancelEsc(u.n+' confirmed '+U[esc.i].n+' is fine. No alert raised.');return}
+ if(k==='bno'){if(esc){var ii=esc.i;esc=null;paused=false;escalate(ii,'Buddy could not reach them')}return}
+ if(k==='sos')return escalate(u.i,'Silent SOS');
+ if(k==='fake')$('#call').classList.remove('hide');
+}
+$('#tabs').onclick=$('#panel').onclick=$('#live').onclick=$('#desk').onclick=function(e){var b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a)};
+$('#panel').onchange=function(e){var t=e.target,u=U[tab];if(t.id==='wo')u.wo=t.checked;if(t.id==='col')u.college=t.value;if(t.id==='doc')u.doc=t.value;
+ if((t.id==='idf'||t.id==='sf')&&t.files&&t.files[0]){var f=t.files[0],fr=new FileReader();if(t.id==='idf')u.file=f.name;fr.onload=function(){if(t.id==='idf')u.img=fr.result;else u.selfie=fr.result;render()};fr.onerror=render;fr.readAsDataURL(f)}};
+$('#panel').oninput=function(e){var t=e.target,u=U[tab];if(t.id==='sid')u.sid=t.value;if(t.name==='g')u.g=t.value};
+$('#callok').onclick=$('#calldec').onclick=function(){$('#call').classList.add('hide')};
+function tap(p){
+ if(reportMode){zones.push({x:p.x,y:p.y,t:reportMode});reps++;draw();return ev('Report added: '+ZN[reportMode])}
+ var u=U[tab];if(!u||u.st!=='idle')return;
+ if(u.A&&u.B){rm(u.mB);u.B=u.mB=null;u.A=null}
+ var q=snap(p);
+ if(!u.A){u.A=q;rm(u.mk);u.mk=dot(q,u.c,u.n)}else{u.B=q;rm(u.mB);u.mB=dot(q,'#e5484d',u.n+' destination')}
+ u.note='';render();
+}
+mkCrowd();$('#thm').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';this.textContent=d?'Dark mode':'Light mode';draw()};
+rs();render();
+$('#polx').onclick=function(){$('#pol').classList.add('hide')};setInterval(crowdTick,100);setInterval(function(){$('#clk').textContent=DM.on?'10:45 PM':new Date().toLocaleTimeString()},1000);
+
+/* ---------- guided demo + view split ---------- */
+var DM={on:0,i:-1,auto:0,cap:''};
+function setView(v){document.body.dataset.view=v;[].forEach.call(document.querySelectorAll('#vw button'),function(b){b.classList.toggle('on',b.dataset.v===v)});$('#bs').textContent={app:'Walker app',desk:'Control center',both:'Control dashboard'}[v];setTimeout(rs,30)}
+$('#vw').onclick=function(e){var b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)};
+function cap(t){if(DM.cap!==t){DM.cap=t;$('#dtx').textContent=t}}
+var DS=[
+function(){U.forEach(function(u,k){u.v=true;u.g=k?'M':'F'});act('again');tab=0;setView('app');
+ var u=U[0];u.A=snap({x:500,y:1300});u.B=snap({x:2100,y:600});u.mk=dot(u.A,u.c,u.n);u.mB=dot(u.B,'#e5484d','Home');
+ var r=ropts(u);fit(r[0].P);render();cap('10:45 PM. Priya has to walk '+r[0].km+' km home. She picks her destination.')},
+function(){var r=ropts(U[0]);cap(r.length>1?'Walk-with-me compares routes. Route A: '+r[0].km+' km, safety '+r[0].safe+'. Route B: '+r[1].km+' km, safety '+r[1].safe+'. Priya takes the safer one.':'Walk-with-me scores the route against reported unsafe spots and nearby help. Here the shortest route is also the safest practical one (safety '+r[0].safe+').')},
+function(){var b=U[1];tab=0;b.A=snap({x:580,y:1240});rm(b.mk);b.mk=dot(b.A,b.c,b.n);b.st='online';act('find');
+ cap('Priya asks for a buddy. Nearby people are scored on route overlap, distance, ETA, preferences, reliability and safety history.')},
+function(){tab=1;act('acc');tab=0;render();cap('Rohan accepts. They meet at a public spot, then walk together. He only sees the route, meeting point and ETA.')},
+function(){tab=0;setView('app');el=Math.max(el,4300);startEsc(0);render();cap('Priya stops moving.')},
+function(){if(phase==='walk')escalate(0,'No response after staged checks');setView('desk');var a=alerts[0];if(a)act('loc:'+a.id);
+ cap('The security desk receives the alert with an approximate area. It can reveal the exact location (logged) and dispatch help.')}];
+setInterval(function(){if(!DM.on||DM.i!==4)return;
+ var t=esc?['','Stage 1 of 5: no movement detected. The system waits before asking, because a stop is not automatically danger.','Stage 2 of 5: \u201cAre you okay?\u201d','Stage 3 of 5: no answer, so \u201cWe\u2019re checking on you.\u201d','Stage 4 of 5: calling and notifying Rohan (simulated).'][esc.s]:phase==='alert'?'Stage 5 of 5: still no response, so it escalates to the security desk and the emergency contact.':'';
+ if(t)cap(t)},400);
+function dNext(){if(DM.i>=DS.length-1)return dExit();DM.i++;DS[DM.i]();$('#dst').textContent='Demo \u00b7 step '+(DM.i+1)+' of '+DS.length;$('#dnx').textContent=DM.i===DS.length-1?'Finish':'Next \u25b6'}
+function dExit(){DM.on=0;DM.auto=0;$('#demo').classList.add('hide');$('#dau').classList.remove('p');$('#dau').textContent='Auto-play: off';setView('both')}
+$('#dstart').onclick=function(){DM.on=1;DM.i=-1;DM.cap='';$('#demo').classList.remove('hide');dNext()};
+$('#dnx').onclick=dNext;$('#dex').onclick=dExit;
+$('#dau').onclick=function(){DM.auto=!DM.auto;this.classList.toggle('p',!!DM.auto);this.textContent='Auto-play: '+(DM.auto?'on':'off')};
+setInterval(function(){if(!DM.on||!DM.auto||(DM.i===4&&phase!=='alert'))return;if(DM.i<DS.length-1)dNext()},5500);
+document.addEventListener('keydown',function(e){if(DM.on&&e.key==='ArrowRight'&&!/INPUT|SELECT/.test((e.target||{}).tagName||''))dNext()});
+setView('both');
+</script>
+
+
+
+</body></html>
